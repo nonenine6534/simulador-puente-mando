@@ -1,21 +1,30 @@
 # Simulador de puente de mando
 
-Consola de rumbo, velocidad, timón y alarmas de navegación.
+Consola de rumbo, velocidad, timón y alarmas de navegación. Proyecto educativo de práctica de Carlos Destrades (nonenine6534), con datos ficticios.
 
-Categoría: Barcos y radares. Proyecto de Carlos Destrades (nonenine6534), parte de su serie de 70 repositorios de práctica.
+## Problema que resuelve
 
-## Cómo correrlo
+Gobernar un buque no es sumar grados sin más: el rumbo cruza el 360°/0°, y **sin velocidad apenas hay gobierno** aunque metas timón. Este simulador modela eso (el giro depende del timón y de la velocidad) y levanta alarmas cuando la maniobra es insegura: sobrevelocidad, timón a la banda a alta velocidad o timón metido sin velocidad.
+
+## Cómo ejecutarlo
 
 ```bash
 node app.js
+node test.js
 ```
 
-## Qué incluye
+Sin dependencias (solo Node.js).
 
-- Código fuente pequeño, comentado y ejecutable sin dependencias externas.
-- Datos de ejemplo para probarlo al instante.
-- `app.js` para Node.js.
+## Ejemplo
 
-## Nota
+```text
+Tras 5 min con timón 10 a estribor: { rumbo: 355, velocidad: 10, timon: 10, alarmas: [] }
+Acelerando de más: { rumbo: 355, velocidad: 22, timon: 0,
+  alarmas: [ 'velocidad 22 nudos sobre el máximo 20' ] }
+```
 
-Proyecto educativo y de simulación/gestión. No contiene instrucciones de armas ni datos reales sensibles.
+## Mejora del 2026-12-30
+
+- Clase `Puente` con rumbo normalizado [0, 360), timón validado (-35..35) y giro según timón y velocidad.
+- Alarmas de navegación y velocidad nunca negativa.
+- `test.js` con 4 grupos de pruebas: normalización y cruce por el norte, falta de gobierno sin velocidad, alarmas y validación.
